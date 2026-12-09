@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Z-Vape — Boutique vape</title>
+<style>
+:root{--bg:#f6f7f9;--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--green:#047857}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
+.logo b{background:var(--ink);color:#fff;border-radius:10px;padding:8px 9px;font-size:16px}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 16px;background:var(--ink);color:#fff;font-weight:600}
+button.g{background:var(--green)}button.o{background:#fff;color:var(--ink);border:1px solid var(--line)}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.05;margin:44px 0 14px;letter-spacing:-1px}
+.sub{color:var(--mut);max-width:520px;font-size:17px;line-height:1.5}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:26px 0}
+.perk{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.perk span{display:block;color:var(--mut);margin-top:4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.chip{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:99px}.chip.on{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding-bottom:50px}
+.p{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.im{aspect-ratio:1;background:#eef0f3 center/cover;display:grid;place-items:center;font-size:40px}
+.bd{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.bd small{color:var(--mut)}.price{font-weight:800;font-size:18px}.out{color:#b91c1c;font-weight:600;font-size:14px}
+.bd button{margin-top:auto}
+.panel{position:fixed;top:0;right:0;height:100%;width:min(480px,100%);background:#fff;box-shadow:-10px 0 40px #0004;padding:22px;overflow:auto;transform:translateX(105%);transition:.25s;z-index:20}
+.panel.open{transform:none}.mask{position:fixed;inset:0;background:#0007;display:none;z-index:10}.mask.open{display:block}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.top h2{margin:0;font-size:26px}
+input,textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;margin:0 0 10px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:14px 22px;border-radius:12px;display:none;z-index:30;font-weight:600}
+footer{padding:22px 0;color:var(--mut);font-size:14px;border-top:1px solid var(--line);background:#fff}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo"><b>ZV</b>Z-Vape</div>
+  <button class="g" onclick="openCart()">Panier (<span id="cc">0</span>)</button>
+</div></header>
+
+<main class="wrap">
+  <h1>Vapes et accessoires,<br>livrés chez vous.</h1>
+  <p class="sub">Jetables, vape, e-liquides, accessoires et occasions. Commande en deux minutes, paiement à la livraison.</p>
+  <p class="sub" style="font-size:14px">Produits réservés aux adultes (18+).</p>
+  <div class="perks">
+    <div class="perk"><b>Paiement à la livraison</b><span>Vous payez quand vous recevez.</span></div>
+    <div class="perk"><b>Livraison dans toutes les wilayas</b><span>Confirmation sur WhatsApp.</span></div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer><div class="wrap">© Z-Vape</div></footer>
+
+<div class="mask" id="mask" onclick="closeCart()"></div>
+<aside class="panel" id="cart"></aside>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   1) TON NUMÉRO WHATSAPP : indicatif 213 + numéro SANS le 0
+      Exemple : 0550 12 34 56  ->  "213550123456"
+   ============================================================ */
+const WHATSAPP = "213555022134";
+
+/* ============================================================
+   2) TES PRODUITS : modifie, ajoute ou supprime des lignes.
+      - category : Jetables, Vape, E-liquides, Accessoires ou Occasion
+      - stock    : 0 = "Rupture de stock"
+      - image    : lien d'une image, ou "" pour aucune
+      Chaque ligne se termine par une virgule.
+   ============================================================ */
+const PRODUCTS = [
+  {id:1, name:"Kit Aegis Legend 5 avec 2 accus", category:"Vape",        price:18500, stock:5, image:"https://www.kumulusvape.fr/90816-large_default/kit-aegis-legend-5-z-subohm-tank-5-geekvape.jpg", description:"Box 2 accus + clearomiseur Z Subohm 5 (GeekVape)"},
+  {id:2, name:"Vape flas q", category:"Vape",        price:6500, stock:5, image:"https://i.ibb.co/mpCxMNS/21ea36c0-36d3-4269-9cf9-1d350a19fa27.jpg", description:"Vape Avec 2 resistance"},
+  {id:3, name:"Fat rabbit solo rta", category:"Automiseur",        price:7000, stock:5, image:"https://i.ibb.co/r2p9SRkt/fatt.jpg", description:"Automiseur Cotonage"},
+  {id:4, name:"Les Accus 3000mh", category:"Accessoires",        price:1500, stock:50, image:"https://i.ibb.co/NQCXtDP/accu-vtc6-18650-3000mah-qualite-premium.jpg", description:"Les Accus"},
+  {id:5, name:"Legend 5 bonne etat avec 2 accus ", category:"Occasion",        price:11500, stock:1, image:"https://i.ibb.co/yFp2NGF8/IMG-0834.jpg", description:"Box Legend 5 occasion bonne etat avec 2 accus"},
+  {id:6, name:"Lost vape Ato", category:"Automiseur",        price:3000, stock:5, image:"https://i.ibb.co/jZkMPG6W/clearomiseur-centaurus-sub-ohm-v2-lost-vape.webp", description:"Automiseur Resistance"},
+  {id:7, name:"Vape Cotonage", category:"Occasion",        price:15500, stock:1, image:"https://i.ibb.co/VpTWP0PY/FEDAC7-C5-4-AC1-49-E5-AF48-19780191-FFD2.png", description:"tete cotonage box t200"},
+  {id:8, name:"Vape Cotonage", category:"Occasion",        price:19000, stock:1, image:"https://i.ibb.co/xtTvPwt5/D5-BF8-F9-F-FF47-4539-975-E-3-C6594-F9-DF34.png", description:"Legend 5 with v3 joker"},
+  {id:9, name:"Box Legend 3", category:"Vape",        price:10000, stock:1, image:"https://i.ibb.co/WWJcTSpd/l3.jpg", description:"box neuf"},
+];
+/* ============================================================ */
+
+const CATS = ["Puff","Vape","Automiseur","Accessoires","Occasion"];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => Number(n).toLocaleString("fr-FR") + " DA";
+let cat = "Tous", cart = [];
+
+function toast(m){ const t=$("toast"); t.textContent=m; t.style.display="block"; clearTimeout(t._t); t._t=setTimeout(()=>t.style.display="none",3000) }
+
+function render(){
+  $("chips").innerHTML = ["Tous",...CATS].map(c=>`<button class="chip ${c===cat?"on":""}" onclick="cat='${c}';render()">${c}</button>`).join("");
+  const l = PRODUCTS.filter(p=>cat==="Tous"||p.category===cat);
+  $("grid").innerHTML = l.length ? l.map(p=>`
+    <div class="p"><div class="im" style="${p.image?`background-image:url('${esc(p.image)}')`:""}">${p.image?"":"💨"}</div>
+    <div class="bd"><small>${esc(p.category)}</small><b>${esc(p.name)}</b><small>${esc(p.description)}</small>
+    <span class="price">${money(p.price)}</span>
+    ${p.stock>0?`<button class="g" onclick="add(${p.id})">Ajouter au panier</button>`:`<span class="out">Rupture de stock</span>`}
+    </div></div>`).join("") : `<p class="sub">Aucun produit dans cette catégorie.</p>`;
+  $("cc").textContent = cart.reduce((a,b)=>a+b.qty,0);
+}
+
+function add(id){
+  const p=PRODUCTS.find(x=>x.id===id), c=cart.find(x=>x.id===id);
+  if(c){ if(c.qty>=p.stock) return toast("Stock maximum atteint"); c.qty++ }
+  else cart.push({id:p.id,name:p.name,price:p.price,qty:1});
+  render(); toast("Ajouté au panier");
+}
+
+function openCart(){
+  const total = cart.reduce((a,b)=>a+b.price*b.qty,0);
+  $("cart").innerHTML = `<div class="top"><h2>Mon panier</h2><button class="o" onclick="closeCart()">Fermer</button></div>` +
+  (cart.length ? cart.map((c,i)=>`<div class="item"><div><b>${esc(c.name)}</b><br><small>${money(c.price)} × ${c.qty}</small></div>
+    <button class="o" onclick="cart.splice(${i},1);render();openCart()">Retirer</button></div>`).join("") + `
+    <p><b>Total : ${money(total)}</b> <small>(+ livraison, confirmée sur WhatsApp)</small></p>
+    <input id="n" placeholder="Nom complet"><input id="t" type="tel" placeholder="Téléphone">
+    <input id="w" placeholder="Wilaya"><textarea id="a" rows="2" placeholder="Adresse de livraison"></textarea>
+    <button class="g" style="width:100%" onclick="send()">Commander sur WhatsApp</button>`
+    : `<p class="sub">Ton panier est vide.</p>`);
+  $("cart").classList.add("open"); $("mask").classList.add("open");
+}
+function closeCart(){ $("cart").classList.remove("open"); $("mask").classList.remove("open") }
+
+function send(){
+  const n=$("n").value.trim(), t=$("t").value.trim(), w=$("w").value.trim(), a=$("a").value.trim();
+  if(!n||!/^[0-9+ ]{9,}$/.test(t)||!w||!a) return toast("Remplis tous les champs (téléphone valide)");
+  const total = cart.reduce((x,y)=>x+y.price*y.qty,0);
+  const msg = "Nouvelle commande Z-Vape\n\n" +
+    cart.map(c=>`- ${c.name} x${c.qty} : ${money(c.price*c.qty)}`).join("\n") +
+    `\n\nTotal : ${money(total)} (paiement à la livraison)\n\nNom : ${n}\nTéléphone : ${t}\nWilaya : ${w}\nAdresse : ${a}`;
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+  cart = []; render(); closeCart();
+}
+
+render();
+</script>
+</body>
+</html>
