@@ -3,66 +3,217 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Z-Vape — Boutique vape</title>
+<title>Z-Vape — Boutique vape en Algérie</title>
+<meta name="description" content="Box, automiseurs, accus et vapes d'occasion. Livraison dans toutes les wilayas, paiement à la livraison.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f7f9;--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--green:#047857}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-header{background:#fff;border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
-.logo b{background:var(--ink);color:#fff;border-radius:10px;padding:8px 9px;font-size:16px}
-button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 16px;background:var(--ink);color:#fff;font-weight:600}
-button.g{background:var(--green)}button.o{background:#fff;color:var(--ink);border:1px solid var(--line)}
-h1{font-size:clamp(32px,6vw,54px);line-height:1.05;margin:44px 0 14px;letter-spacing:-1px}
-.sub{color:var(--mut);max-width:520px;font-size:17px;line-height:1.5}
-.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:26px 0}
-.perk{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.perk span{display:block;color:var(--mut);margin-top:4px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
-.chip{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:99px}.chip.on{background:var(--ink);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding-bottom:50px}
-.p{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.im{aspect-ratio:1;background:#eef0f3 center/cover;display:grid;place-items:center;font-size:40px}
-.bd{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.bd small{color:var(--mut)}.price{font-weight:800;font-size:18px}.out{color:#b91c1c;font-weight:600;font-size:14px}
-.bd button{margin-top:auto}
-.panel{position:fixed;top:0;right:0;height:100%;width:min(480px,100%);background:#fff;box-shadow:-10px 0 40px #0004;padding:22px;overflow:auto;transform:translateX(105%);transition:.25s;z-index:20}
-.panel.open{transform:none}.mask{position:fixed;inset:0;background:#0007;display:none;z-index:10}.mask.open{display:block}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.top h2{margin:0;font-size:26px}
-input,textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;margin:0 0 10px}
-.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:14px 22px;border-radius:12px;display:none;z-index:30;font-weight:600}
-footer{padding:22px 0;color:var(--mut);font-size:14px;border-top:1px solid var(--line);background:#fff}
+:root{--bg:#f3f6fb;--ink:#0a1a33;--navy:#0d2447;--mut:#5b6b85;--line:#dbe3ef;--blue:#1f6bff;--cyan:#14c8e0;--bad:#d6334a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 18px;font-weight:700;color:#fff;background:var(--navy);transition:transform .15s,box-shadow .2s,background .2s}
+button:active{transform:scale(.97)}
+button.g{background:linear-gradient(135deg,var(--blue),var(--cyan));box-shadow:0 6px 18px #1f6bff40}
+button.g:hover{box-shadow:0 8px 28px #14c8e080}
+button.o{background:#fff;color:var(--ink);border:1px solid var(--line)}button.o:hover{background:var(--bg)}
+
+/* ---------- PORTE 18+ ---------- */
+#gate{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 30%,#12335f,#071326 70%);display:grid;place-items:center;padding:22px;transition:opacity 1.1s ease}
+#gate.fade{opacity:0;pointer-events:none}
+#smoke{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.gbox{position:relative;z-index:2;max-width:460px;width:100%;text-align:center;color:#fff;background:#ffffff10;border:1px solid #ffffff2e;backdrop-filter:blur(12px);border-radius:26px;padding:38px 28px;transition:opacity .5s,transform .6s}
+.gbox.gone{opacity:0;transform:translateY(-30px) scale(.96);pointer-events:none}
+.gbox .logo{justify-content:center;margin-bottom:22px}
+.gbox h2{font:800 28px/1.15 Unbounded,sans-serif;margin:0 0 10px}
+.gbox p{color:#b9c8e2;margin:0 0 24px}
+.gbtns{display:grid;gap:10px}.gbtns button{padding:15px;font-size:16px}
+.gbtns .no{background:transparent;border:1px solid #ffffff40;color:#d6e2f7}
+.gbox .legal{font-size:12px;color:#8ea3c4;margin:18px 0 0}
+.blocked{display:none}.gbox.deny .ask{display:none}.gbox.deny .blocked{display:block}
+
+.logo{display:flex;align-items:center;gap:12px;font:800 20px Unbounded,sans-serif;letter-spacing:-.5px}
+.logo b{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;font-size:15px}
+
+header{position:sticky;top:0;z-index:5;background:#fffffff0;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.cartbtn{display:flex;align-items:center;gap:10px}
+.cartbtn span{background:#fff;color:var(--blue);border-radius:99px;min-width:26px;padding:1px 8px;text-align:center}
+
+.hero{position:relative;overflow:hidden;color:#fff;padding:76px 0 64px;background:linear-gradient(160deg,#0d2447,#0a1a33 70%)}
+.hero h1{position:relative;z-index:2;font:800 clamp(34px,7vw,74px)/1.02 Unbounded,sans-serif;letter-spacing:-2px;margin:0 0 20px;max-width:820px}
+.sub{position:relative;z-index:2;color:#b9c8e2;max-width:540px;font-size:18px;margin:0 0 14px}
+.age{position:relative;z-index:2;display:inline-block;border:1px solid #ffffff40;border-radius:99px;padding:5px 14px;color:#b9c8e2;font-size:14px}
+.smoke{position:absolute;inset:0;z-index:1;pointer-events:none}
+.smoke i{position:absolute;bottom:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,#9fd3ff55,#9fd3ff00 68%);filter:blur(26px);animation:rise 14s linear infinite}
+.smoke i:nth-child(1){left:48%}.smoke i:nth-child(2){left:62%;animation-delay:-5s;width:420px;height:420px}
+.smoke i:nth-child(3){left:76%;animation-delay:-9s}.smoke i:nth-child(4){left:34%;animation-delay:-11s}
+@keyframes rise{0%{transform:translate(0,0) scale(.7);opacity:0}15%{opacity:1}100%{transform:translate(70px,-620px) scale(1.7);opacity:0}}
+
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:34px 0 40px}
+.perk{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.perk em{font-style:normal;font-size:26px}.perk b{display:block}.perk span{color:var(--mut);font-size:14px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:22px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:9px 18px;white-space:nowrap;color:var(--mut)}
+.chip:hover{color:var(--ink);background:#fff}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.search{width:240px;max-width:100%;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:10px 18px;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;padding-bottom:70px}
+.p{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s,box-shadow .2s}
+.p:hover{border-color:var(--blue);transform:translateY(-4px);box-shadow:0 14px 34px #1f6bff22}
+.im{position:relative;aspect-ratio:1;background:linear-gradient(180deg,#f7faff,#e6eefb);display:grid;place-items:center;font-size:54px}
+.im img{width:100%;height:100%;object-fit:contain;padding:14px}
+.tag{position:absolute;top:12px;left:12px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:4px 11px;border-radius:99px}
+.tag.low{background:var(--blue);left:auto;right:12px}
+.bd{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.bd b{font-size:17px;line-height:1.25}.bd small{color:var(--mut);font-size:14px}
+.price{font:700 21px Unbounded,sans-serif;color:var(--blue);margin-top:6px}
+.out{color:var(--bad);font-weight:700;padding:12px 0}.bd button{margin-top:auto}
+.empty{color:var(--mut);grid-column:1/-1;text-align:center;padding:50px 0}
+.panel{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:#fff;box-shadow:-20px 0 60px #0a1a3344;padding:24px;overflow:auto;transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:20}
+.panel.open{transform:none}.mask{position:fixed;inset:0;background:#0a1a3380;backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:10}.mask.open{opacity:1;pointer-events:auto}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.top h2{margin:0;font:800 24px Unbounded,sans-serif}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item small{color:var(--mut)}.qty{display:flex;align-items:center;gap:8px}.qty button{padding:4px 11px;border-radius:9px}.qty b{min-width:20px;text-align:center}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 4px;font-size:18px}.total b{font:700 22px Unbounded,sans-serif;color:var(--blue)}
+.note{color:var(--mut);font-size:13px;margin:0 0 16px}
+.panel input,.panel textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);padding:13px 14px;border:1px solid var(--line);border-radius:12px;margin:0 0 10px}
+.panel input:focus,.panel textarea:focus{border-color:var(--blue);outline:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:13px 22px;border-radius:14px;opacity:0;pointer-events:none;transition:.25s;z-index:30;font-weight:700}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{padding:26px 0;color:var(--mut);font-size:14px;border-top:1px solid var(--line);background:#fff}
+@media(max-width:560px){.hero{padding:48px 0 40px}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.bd{padding:12px}.bd b{font-size:15px}.price{font-size:16px}.search{width:100%}.gbox h2{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.smoke i{animation:none}}
 </style>
 </head>
-<body>
+<body class="lock">
+
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <canvas id="smoke"></canvas>
+  <div class="gbox" id="gbox">
+    <div class="logo"><b>ZV</b>Z-Vape</div>
+    <div class="ask">
+      <h2 id="gt">Avez-vous 18 ans ou plus ?</h2>
+      <p>La vente de nos produits est réservée aux adultes.</p>
+      <div class="gbtns">
+        <button class="g" id="yes">Oui, j'ai 18 ans ou plus</button>
+        <button class="no" id="no">Non, j'ai moins de 18 ans</button>
+      </div>
+      <p class="legal">En entrant, vous confirmez avoir l'âge légal.</p>
+    </div>
+    <div class="blocked">
+      <h2>Accès refusé</h2>
+      <p>Ce site est réservé aux personnes de 18 ans et plus. Revenez quand vous serez majeur.</p>
+    </div>
+  </div>
+</div>
+
 <header><div class="wrap">
   <div class="logo"><b>ZV</b>Z-Vape</div>
-  <button class="g" onclick="openCart()">Panier (<span id="cc">0</span>)</button>
+  <button class="g cartbtn" onclick="openCart()" aria-label="Ouvrir le panier">Panier <span id="cc">0</span></button>
 </div></header>
 
+<section class="hero"><div class="smoke" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="wrap">
+  <h1>Votre vape,<br>livrée chez vous.</h1>
+  <p class="sub">Box, automiseurs, accus et occasions vérifiées. Commandez en deux minutes, payez à la réception.</p>
+  <span class="age">Produits réservés aux adultes (18+)</span>
+</div></section>
+
 <main class="wrap">
-  <h1>Vapes et accessoires,<br>livrés chez vous.</h1>
-  <p class="sub">Jetables, vape, e-liquides, accessoires et occasions. Commande en deux minutes, paiement à la livraison.</p>
-  <p class="sub" style="font-size:14px">Produits réservés aux adultes (18+).</p>
   <div class="perks">
-    <div class="perk"><b>Paiement à la livraison</b><span>Vous payez quand vous recevez.</span></div>
-    <div class="perk"><b>Livraison dans toutes les wilayas</b><span>Confirmation sur WhatsApp.</span></div>
+    <div class="perk"><em>💵</em><div><b>Paiement à la livraison</b><span>Vous payez quand vous recevez.</span></div></div>
+    <div class="perk"><em>🚚</em><div><b>Toutes les wilayas</b><span>Confirmation sur WhatsApp.</span></div></div>
   </div>
-  <div class="chips" id="chips"></div>
+  <div class="bar"><div class="chips" id="chips"></div><input class="search" id="q" type="search" placeholder="Rechercher un produit" oninput="render()" aria-label="Rechercher"></div>
   <div class="grid" id="grid"></div>
 </main>
-<footer><div class="wrap">© Z-Vape</div></footer>
+<footer><div class="wrap">© Z-Vape · Vente réservée aux plus de 18 ans</div></footer>
 
 <div class="mask" id="mask" onclick="closeCart()"></div>
-<aside class="panel" id="cart"></aside>
-<div class="toast" id="toast"></div>
+<aside class="panel" id="cart" aria-label="Panier"></aside>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
-/* ============================================================
-   1) TON NUMÉRO WHATSAPP : indicatif 213 + numéro SANS le 0
-      Exemple : 0550 12 34 56  ->  "213550123456"
-   ============================================================ */
+/* ===== PORTE 18+ + ANIMATION DE VAPEUR ===== */
+(function(){
+  const gate=document.getElementById("gate"), box=document.getElementById("gbox"), cv=document.getElementById("smoke"), gl=cv.getContext("webgl",{premultipliedAlpha:true,alpha:true});
+  let ok=false; try{ ok=sessionStorage.getItem("zv18")==="1" }catch(e){}
+  const open=()=>{ gate.remove(); document.body.classList.remove("lock") };
+  if(ok){ open(); return }
+
+  // Vraie fumée : bruit fractal "déformé" (domain warping) calculé sur la carte graphique
+  let U={}, running=false, t0=0;
+  if(gl){
+    const vs="attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
+    const fs=`
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 res; uniform float t;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);
+ for(int i=0;i<5;i++){v+=a*noise(p);p=m*p;a*=.5;}return v;}
+float D(vec2 p,float t,float cover){
+ vec2 q=p*vec2(2.1,1.7); q.y-=t*.55;
+ vec2 w=vec2(fbm(q+vec2(0.,t*.35)),fbm(q+vec2(5.2,1.3)-vec2(t*.25,0.)));
+ vec2 w2=vec2(fbm(q*1.7+3.*w+vec2(1.7,9.2)+t*.2),fbm(q*1.7+3.*w+vec2(8.3,2.8)-t*.15));
+ float f=fbm(q+3.2*w2)*.8+fbm(q*3.2+4.*w2+t*.3)*.3;
+ float h=max(p.y,0.);
+ float width=.09+.55*h+.28*t;
+ float env=exp(-pow(p.x/width,2.));
+ env*=smoothstep(t*1.25,t*1.25-.55,p.y)*smoothstep(-.14,.04,p.y);
+ env*=.8+.2*sin(p.y*7.-t*4.);
+ env=mix(env,1.,cover);
+ return clamp((f*env*1.9-mix(.42,.35,cover))*mix(2.4,1.,cover),0.,1.);
+}
+void main(){
+ vec2 uv=gl_FragCoord.xy/res; vec2 p=uv-vec2(.5,.1); p.x*=res.x/res.y;
+ float cover=smoothstep(.9,2.1,t);
+ float d0=D(p,t,cover);
+ float dl=D(p+vec2(.015,.03),t,cover);
+ float light=clamp(.74+(d0-dl)*2.4,0.,1.);
+ vec3 col=mix(vec3(.74,.82,.93),vec3(1.),light);
+ float a=d0*.93;
+ gl_FragColor=vec4(col*a,a);
+}
+}`;
+    const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return o};
+    const pr=gl.createProgram(); gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs)); gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(pr); gl.useProgram(pr);
+    const bf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,bf); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const loc=gl.getAttribLocation(pr,"a"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    U.res=gl.getUniformLocation(pr,"res"); U.t=gl.getUniformLocation(pr,"t");
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  }
+  const size=()=>{ const k=Math.min(devicePixelRatio||1,1.5)*.6; cv.width=innerWidth*k; cv.height=innerHeight*k; if(gl) gl.viewport(0,0,cv.width,cv.height) };
+  size(); addEventListener("resize",size);
+
+  function frame(now){
+    if(!running) return;
+    const t=(now-t0)/1000;
+    gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(U.res,cv.width,cv.height); gl.uniform1f(U.t,t);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    if(t>2.1 && !gate.classList.contains("fade")){ gate.classList.add("fade"); document.body.classList.remove("lock") }
+    if(t>3.6){ running=false; gate.remove(); return }
+    requestAnimationFrame(frame);
+  }
+  document.getElementById("yes").onclick=()=>{
+    try{ sessionStorage.setItem("zv18","1") }catch(e){}
+    box.classList.add("gone");
+    if(!gl||matchMedia("(prefers-reduced-motion:reduce)").matches){ gate.classList.add("fade"); document.body.classList.remove("lock"); setTimeout(open,700); return }
+    running=true; t0=performance.now(); requestAnimationFrame(frame);
+  };
+  document.getElementById("no").onclick=()=>box.classList.add("deny");
+  document.getElementById("yes").focus();
+})();
+
 const WHATSAPP = "213555022134";
 
 /* ============================================================
@@ -91,17 +242,20 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const money = n => Number(n).toLocaleString("fr-FR") + " DA";
 let cat = "Tous", cart = [];
 
-function toast(m){ const t=$("toast"); t.textContent=m; t.style.display="block"; clearTimeout(t._t); t._t=setTimeout(()=>t.style.display="none",3000) }
+function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("show"),2600) }
+function setCat(c){ cat=c; render() }
 
 function render(){
-  $("chips").innerHTML = ["Tous",...CATS].map(c=>`<button class="chip ${c===cat?"on":""}" onclick="cat='${c}';render()">${c}</button>`).join("");
-  const l = PRODUCTS.filter(p=>cat==="Tous"||p.category===cat);
+  $("chips").innerHTML = ["Tous",...CATS].map(c=>`<button class="chip ${c===cat?"on":""}" onclick="setCat('${c}')">${c}</button>`).join("");
+  const s = ($("q")?.value||"").trim().toLowerCase();
+  const l = PRODUCTS.filter(p=>(cat==="Tous"||p.category===cat) && (!s || (p.name+" "+p.description).toLowerCase().includes(s)));
   $("grid").innerHTML = l.length ? l.map(p=>`
-    <div class="p"><div class="im" style="${p.image?`background-image:url('${esc(p.image)}')`:""}">${p.image?"":"💨"}</div>
+    <article class="p"><div class="im">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.replaceWith(document.createTextNode('💨'))">`:"💨"}
+      ${p.category==="Occasion"?`<span class="tag">Occasion</span>`:""}${p.stock>0&&p.stock<=2?`<span class="tag low">Dernier${p.stock>1?"s":""}</span>`:""}</div>
     <div class="bd"><small>${esc(p.category)}</small><b>${esc(p.name)}</b><small>${esc(p.description)}</small>
     <span class="price">${money(p.price)}</span>
     ${p.stock>0?`<button class="g" onclick="add(${p.id})">Ajouter au panier</button>`:`<span class="out">Rupture de stock</span>`}
-    </div></div>`).join("") : `<p class="sub">Aucun produit dans cette catégorie.</p>`;
+    </div></article>`).join("") : `<p class="empty">Aucun produit trouvé. Essayez une autre catégorie.</p>`;
   $("cc").textContent = cart.reduce((a,b)=>a+b.qty,0);
 }
 
@@ -111,24 +265,32 @@ function add(id){
   else cart.push({id:p.id,name:p.name,price:p.price,qty:1});
   render(); toast("Ajouté au panier");
 }
+function chg(i,d){
+  const c=cart[i], p=PRODUCTS.find(x=>x.id===c.id);
+  if(d>0 && c.qty>=p.stock) return toast("Stock maximum atteint");
+  c.qty+=d; if(c.qty<=0) cart.splice(i,1);
+  render(); openCart();
+}
 
 function openCart(){
   const total = cart.reduce((a,b)=>a+b.price*b.qty,0);
   $("cart").innerHTML = `<div class="top"><h2>Mon panier</h2><button class="o" onclick="closeCart()">Fermer</button></div>` +
-  (cart.length ? cart.map((c,i)=>`<div class="item"><div><b>${esc(c.name)}</b><br><small>${money(c.price)} × ${c.qty}</small></div>
-    <button class="o" onclick="cart.splice(${i},1);render();openCart()">Retirer</button></div>`).join("") + `
-    <p><b>Total : ${money(total)}</b> <small>(+ livraison, confirmée sur WhatsApp)</small></p>
-    <input id="n" placeholder="Nom complet"><input id="t" type="tel" placeholder="Téléphone">
+  (cart.length ? cart.map((c,i)=>`<div class="item"><div><b>${esc(c.name)}</b><br><small>${money(c.price)}</small></div>
+    <div class="qty"><button class="o" onclick="chg(${i},-1)" aria-label="Moins">−</button><b>${c.qty}</b><button class="o" onclick="chg(${i},1)" aria-label="Plus">+</button></div></div>`).join("") + `
+    <div class="total"><span>Total</span><b>${money(total)}</b></div>
+    <p class="note">Livraison en plus, confirmée sur WhatsApp. Paiement à la réception.</p>
+    <input id="n" placeholder="Nom complet" autocomplete="name"><input id="t" type="tel" placeholder="Téléphone" autocomplete="tel">
     <input id="w" placeholder="Wilaya"><textarea id="a" rows="2" placeholder="Adresse de livraison"></textarea>
-    <button class="g" style="width:100%" onclick="send()">Commander sur WhatsApp</button>`
-    : `<p class="sub">Ton panier est vide.</p>`);
+    <button class="g" style="width:100%;padding:15px" onclick="send()">Commander sur WhatsApp</button>`
+    : `<p class="empty">Votre panier est vide.</p>`);
   $("cart").classList.add("open"); $("mask").classList.add("open");
 }
 function closeCart(){ $("cart").classList.remove("open"); $("mask").classList.remove("open") }
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeCart() });
 
 function send(){
   const n=$("n").value.trim(), t=$("t").value.trim(), w=$("w").value.trim(), a=$("a").value.trim();
-  if(!n||!/^[0-9+ ]{9,}$/.test(t)||!w||!a) return toast("Remplis tous les champs (téléphone valide)");
+  if(!n||!/^[0-9+ ]{9,}$/.test(t)||!w||!a) return toast("Remplissez tous les champs (téléphone valide)");
   const total = cart.reduce((x,y)=>x+y.price*y.qty,0);
   const msg = "Nouvelle commande Z-Vape\n\n" +
     cart.map(c=>`- ${c.name} x${c.qty} : ${money(c.price*c.qty)}`).join("\n") +
@@ -136,7 +298,6 @@ function send(){
   window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
   cart = []; render(); closeCart();
 }
-
 render();
 </script>
 </body>
